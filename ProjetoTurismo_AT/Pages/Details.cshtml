@@ -1,0 +1,42 @@
+﻿@page "{id:int}"
+@model ProjetoTurismo_AT.Pages.DetailsModel
+
+@{
+    ViewData["Title"] = "Detalhes da Reserva";
+}
+
+<h1>@ViewData["Title"]</h1>
+<hr />
+
+<div>
+    <h4>Reserva</h4>
+    <hr />
+    <dl class="row">
+        <dt class="col-sm-3">Cliente</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Reserva.Cliente.Nome)</dd>
+
+        <dt class="col-sm-3">E-mail do Cliente</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Reserva.Cliente.Email)</dd>
+
+        <dt class="col-sm-3">Pacote Turístico</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Reserva.PacoteTuristico.Titulo)</dd>
+
+        <dt class="col-sm-3">Data da Reserva</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Reserva.DataReserva)</dd>
+
+        <dt class="col-sm-3">Quantidade de Viajantes</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Reserva.QuantidadeViajantes)</dd>
+
+        <dt class="col-sm-3">Valor Total</dt>
+        <dd class="col-sm-9">@Html.DisplayFor(model => model.Reserva.ValorTotal)</dd>
+    </dl>
+</div>
+<div>
+    <a asp-page="./Index" class="btn btn-secondary">Voltar para a Lista</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

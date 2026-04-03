@@ -1,0 +1,45 @@
+﻿@page
+@model ProjetoTurismo_AT.Pages.Destinos.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Destino</h4>
+    <hr />
+    <h4>Pacotes Disponíveis para este Destino</h4>
+    @if (Model.Destino.PacotesTuristicos != null && Model.Destino.PacotesTuristicos.Any(p => !p.IsDeleted))
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Título do Pacote</th>
+                    <th>Data de Partida</th>
+                    <th>Preço</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var pacote in Model.Destino.PacotesTuristicos.Where(p => !p.IsDeleted))
+                {
+                    <tr>
+                        <td>@pacote.Titulo</td>
+                        <td>@pacote.DataInicio.ToShortDateString()</td>
+                        <td>@pacote.Preco.ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>Não existem pacotes disponíveis para este destino no momento.</p>
+    }
+    </div>
+
+ <div>
+    <a asp-page="./Edit" asp-route-id="@Model.Destino.Id">Edit</a> |
+    <a asp-page="./Index">Back to List</a>
+</div>

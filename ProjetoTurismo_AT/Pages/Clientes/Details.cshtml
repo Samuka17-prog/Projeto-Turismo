@@ -1,0 +1,47 @@
+﻿@page
+@model ProjetoTurismo_AT.Pages.Clientes.DetailsModel
+
+@{
+    ViewData["Title"] = "Details";
+}
+
+<h1>Details</h1>
+
+<div>
+    <h4>Cliente</h4>
+    <hr />
+    <h4>Reservas do Cliente</h4>
+    @if (Model.Cliente.Reservas != null && Model.Cliente.Reservas.Any())
+    {
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>Pacote</th>
+                    <th>Data da Reserva</th>
+                    <th>Viajantes</th>
+                    <th>Valor Total</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var reserva in Model.Cliente.Reservas)
+                {
+                    <tr>
+                        <td>@reserva.PacoteTuristico.Titulo</td>
+                        <td>@reserva.DataReserva.ToShortDateString()</td>
+                        <td>@reserva.QuantidadeViajantes</td>
+                        <td>@reserva.ValorTotal.ToString("C")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+    else
+    {
+        <p>Este cliente ainda não efetuou nenhuma reserva.</p>
+    }
+    </div>
+
+    <div>
+    <a asp-page="./Edit" asp-route-id="@Model.Cliente.Id">Edit</a>
+    <a asp-page="./Index">Back to List</a>
+</div>
